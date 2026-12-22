@@ -23,10 +23,13 @@ jobs:
       - name: Criar projeto Android
         working-directory: apk
         run: npx cap add android
-      - name: Permissoes
+      - name: Icones do app (BioScout)
+        working-directory: apk
+        run: npx capacitor-assets generate --android --iconBackgroundColor "#051A07" --iconBackgroundColorDark "#051A07"
+      - name: Permissoes (camera, GPS e microfone)
         working-directory: apk
         run: |
-          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <application#' android/app/src/main/AndroidManifest.xml
       - name: Sincronizar
         working-directory: apk
         run: npx cap sync android
